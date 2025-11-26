@@ -1,0 +1,11 @@
+from transformers import AutoConfig, AutoModel, AutoModelForCausalLM, AutoProcessor, AutoVideoProcessor
+from .configuration_qwen3_vl import Qwen3VLConfig
+from .modeling_qwen3_vl import Qwen3VLModel, Qwen3VLForConditionalGeneration
+from .processing_qwen3_vl import Qwen3VLProcessor
+from .video_processing_qwen3_vl import Qwen3VLVideoProcessor
+
+AutoConfig.register(Qwen3VLConfig.model_type, Qwen3VLConfig)
+AutoModel.register(Qwen3VLConfig, Qwen3VLModel)
+AutoModelForCausalLM.register(Qwen3VLConfig, Qwen3VLForConditionalGeneration)
+AutoProcessor.register(Qwen3VLConfig, Qwen3VLProcessor)
+AutoVideoProcessor.register(Qwen3VLConfig, Qwen3VLVideoProcessor)

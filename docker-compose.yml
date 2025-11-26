@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  trtllm_develop:
+    # build:
+    #   context: ./video_shock_serve
+    #   dockerfile: Dockerfile
+    image: "tensorrt_llm/devel:latest"
+    # image: "sun/trtllm_develop:v0.1"
+    # image: "nvcr.io/nvidia/tensorrt-llm/release:1.0.0"
+    container_name: trtllm_develop
+    command: /bin/bash
+    tty: true
+    stdin_open: true
+    # privileged: false
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:  
+            - driver: nvidia
+              count: "all"
+              capabilities: [gpu]
+    
+    # environment:
+    #   - DISPLAY=${DISPLAY}
+    #   - NVIDIA_DRIVER_CAPABILITIES=video,compute,utility
+    
+    volumes:
+      - /data/sun/TensorRT_LLM-Demo/TensorRT-LLM:/code/tensorrt_llm
+    
+    working_dir: /code/tensorrt_llm
